@@ -127,6 +127,12 @@ public partial class PointPlotControl : UserControl
         }
     }
 
+    // 新增：刷新按钮点击处理器（把输入框内容解析并显示）
+    private void RefreshButton_Click(object sender, RoutedEventArgs e)
+    {
+        SetSeries(new[] { InputTextBox.Text });
+    }
+
     private void InputTextBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;

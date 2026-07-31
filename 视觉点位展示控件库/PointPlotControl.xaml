@@ -27,13 +27,15 @@
                         <Button Content="自适应" Padding="12,6" Click="FitButton_Click" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Text="输入点位字符串，按回车解析并显示：" Margin="0,0,0,6" />
-                        <TextBox x:Name="InputTextBox"
-                                 MinHeight="34"
-                                 VerticalContentAlignment="Center"
-                                 AcceptsReturn="False"
-                                 TextWrapping="NoWrap"
-                                 KeyDown="InputTextBox_KeyDown" />
+                        <TextBlock Text="输入点位字符串，点击刷新按钮解析并显示：" Margin="0,0,0,6" />
+                        <DockPanel VerticalAlignment="Center" LastChildFill="True">
+                            <Button x:Name="RefreshButton" Content="刷新" Padding="8,5" Margin="6,0,0,0" Click="RefreshButton_Click" DockPanel.Dock="Right" VerticalAlignment="Center" />
+                            <TextBox x:Name="InputTextBox"
+                                     MinHeight="34"
+                                     VerticalContentAlignment="Center"
+                                     AcceptsReturn="False"
+                                     TextWrapping="NoWrap" />
+                        </DockPanel>
                         <WrapPanel Margin="0,8,0,0" VerticalAlignment="Center">
                             <TextBlock Text="X网格间距" VerticalAlignment="Center" Margin="0,0,6,0" />
                             <TextBox x:Name="GridStepXTextBox" Width="70" Text="100" Margin="0,0,10,0" LostFocus="GridSetting_LostFocus" KeyDown="GridSetting_KeyDown" />

@@ -1,9 +1,13 @@
 using System.Globalization;
+using System;
+using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace 视觉点位展示;
 
@@ -38,6 +42,9 @@ public partial class PointPlotControl : UserControl
     private double _pointRadius = DefaultPointRadius;
     private bool _linePanelVisible;
     private bool _showLineSegments = true;
+    // timers for debounce auto-apply behavior
+    private readonly DispatcherTimer _settingsTimer;
+    private readonly DispatcherTimer _inputTimer;
 
     private void SyncLineToggleButton()
     {
@@ -49,6 +56,12 @@ public partial class PointPlotControl : UserControl
 
     public PointPlotControl()
     {
+        // initialize timers early to avoid TextChanged firing during InitializeComponent
+        _settingsTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
+        _settingsTimer.Tick += (_, _) => { _settingsTimer.Stop(); ApplyGridAndPointSettings(); };
+        _inputTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(800) };
+        _inputTimer.Tick += (_, _) => { _inputTimer.Stop(); TryRefreshFromInput(); };
+
         InitializeComponent();
         SizeChanged += (_, _) => Redraw();
         Loaded += (_, _) => SyncLineToggleButton();
@@ -127,11 +140,7 @@ public partial class PointPlotControl : UserControl
         }
     }
 
-    // 新增：刷新按钮点击处理器（把输入框内容解析并显示）
-    private void RefreshButton_Click(object sender, RoutedEventArgs e)
-    {
-        SetSeries(new[] { InputTextBox.Text });
-    }
+    // Refresh button removed; auto-refresh is handled by TextChanged debounce
 
     private void InputTextBox_KeyDown(object sender, KeyEventArgs e)
     {
@@ -161,6 +170,32 @@ public partial class PointPlotControl : UserControl
         if (e.Key != Key.Enter) return;
         ApplyGridAndPointSettings();
         e.Handled = true;
+    }
+
+    // Debounced auto-apply when numeric setting text changes
+    private void GridSetting_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        // restart debounce timer (guard in case called before timers initialized)
+        if (_settingsTimer is null) return;
+        _settingsTimer.Stop();
+        _settingsTimer.Start();
+    }
+
+    // Debounced auto-refresh when input text changes and contains valid points
+    private void InputTextBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_inputTimer is null) return;
+        _inputTimer.Stop();
+        _inputTimer.Start();
+    }
+
+    private void TryRefreshFromInput()
+    {
+        var pts = ParsePoints(InputTextBox.Text).ToList();
+        if (pts.Count > 0)
+        {
+            SetSeries(new[] { InputTextBox.Text });
+        }
     }
 
     private void ApplyGridAndPointSettings()

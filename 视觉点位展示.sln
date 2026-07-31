@@ -1,0 +1,27 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "视觉点位展示控件库", "视觉点位展示控件库\视觉点位展示控件库.csproj", "{B6F36B94-7B8B-4B20-8E8B-11A1B5D4D101}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "点位演示程序", "点位演示程序\点位演示程序.csproj", "{A15E6C5B-1AA0-4D7A-9AC6-6E1D2F4F0D1B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B6F36B94-7B8B-4B20-8E8B-11A1B5D4D101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6F36B94-7B8B-4B20-8E8B-11A1B5D4D101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6F36B94-7B8B-4B20-8E8B-11A1B5D4D101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6F36B94-7B8B-4B20-8E8B-11A1B5D4D101}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A15E6C5B-1AA0-4D7A-9AC6-6E1D2F4F0D1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A15E6C5B-1AA0-4D7A-9AC6-6E1D2F4F0D1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A15E6C5B-1AA0-4D7A-9AC6-6E1D2F4F0D1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A15E6C5B-1AA0-4D7A-9AC6-6E1D2F4F0D1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,10 @@
+<Window x:Class="点位演示程序.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:视觉点位展示;assembly=视觉点位展示控件库"
+        Title="点位展示演示" Width="1280" Height="820"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <local:PointPlotControl x:Name="PlotControl" />
+    </Grid>
+</Window>
